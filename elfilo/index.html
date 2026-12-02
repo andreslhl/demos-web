@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Barbería El Filo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a classic neighbourhood barbershop with good taste
+   IDEA the painted shop window and price board of an old barbershop
+   PICTURE a barber chair under a spinning striped pole, drawn in bottle green, bone and red
+   COLOUR bottle green #0f3d2e field, bone #f4efe6, barber red #c8202f, brass #c9a24a
+   TYPE Alfa Slab One for the sign lettering, Work Sans for text
+   LAYOUT laptop: sign title left, chair and pole right; booking beside price board below */
+:root{color-scheme:light;--g:#0f3d2e;--g2:#0a2c21;--bone:#f4efe6;--red:#c8202f;--brass:#c9a24a;--ink:#14211b;--soft:#4c5a53;--line:#ddd5c6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bone);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.logo{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
+.hero{background:var(--g);color:var(--bone);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:0}
+nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font-size:24px;color:var(--bone);text-decoration:none}
+nav a.l{color:var(--bone);text-decoration:none;font-weight:600}
+nav a.l:hover{color:var(--brass)}
+nav .cta{margin-left:auto}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end;margin-top:28px}
+.hero h1{font-size:clamp(44px,6.2vw,84px);margin:0 0 18px;color:var(--bone)}
+.hero p{font-size:18px;color:#cfe0d6;max-width:30em;margin:0 0 24px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:16px}
+.btn.r{background:var(--red);color:#fff}
+.btn.b{background:var(--brass);color:var(--ink)}
+.btn:focus-visible,.slot:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.hours{display:flex;gap:10px 28px;flex-wrap:wrap;padding-bottom:clamp(24px,4vw,56px);color:#cfe0d6;font-size:15px}
+.hours strong{color:var(--brass);font-weight:600}
+.scene{display:block;width:100%;height:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+h2{font-size:clamp(32px,3.6vw,46px);margin:0 0 18px;color:var(--g)}
+.menu{list-style:none;margin:0;padding:0}
+.menu li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1.5px dashed var(--line)}
+.menu b{font-size:18px}
+.menu .p{font-family:"Alfa Slab One",serif;font-size:20px;color:var(--red);white-space:nowrap}
+.menu small{grid-column:1/-1;color:var(--soft);font-size:15px}
+.book{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,28px)}
+.book h2{margin-bottom:6px}
+.book .sub{margin:0 0 18px;color:var(--soft)}
+label{display:block;font-weight:600;margin:14px 0 6px}
+select,input{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:8px;padding:0 12px;font:16px "Work Sans",sans-serif;background:#fff;color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.two>div:first-child{position:sticky;top:16px}
+.slot{white-space:nowrap;font-size:14px}
+.slot{min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:8px;font:600 14px "Work Sans",sans-serif;cursor:pointer;color:var(--ink);font-variant-numeric:tabular-nums}
+.slot[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.slot:disabled{color:#b9b2a5;text-decoration:line-through;cursor:not-allowed;background:#f7f4ee}
+.sum{margin-top:18px;padding:14px;border-radius:8px;background:var(--bone);font-size:15px}
+.sum strong{color:var(--g)}
+.err{color:var(--red);font-weight:600;margin:10px 0 0}
+.done{background:var(--g);color:var(--bone);border-radius:10px;padding:18px;margin-top:16px}
+.done strong{color:var(--brass)}
+.team{background:var(--g2);color:var(--bone)}
+.team h2{color:var(--bone)}
+.barbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:20px}
+.barber{background:var(--g);border-radius:12px;padding:18px;display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center}
+.barber svg{width:72px;height:72px}
+.barber b{display:block;font-size:18px}
+.barber span{color:#cfe0d6;font-size:15px}
+.visit .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr));gap:28px}
+.visit h3{margin:0 0 6px;color:var(--g);font-size:20px}
+.visit p{margin:4px 0}
+footer{background:var(--g);color:#cfe0d6;font-size:14px;padding-block:20px;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.hgrid,.two{grid-template-columns:1fr}nav a.l{display:none}}
+@media(prefers-reduced-motion:no-preference){.stripes{animation:spin 2.4s linear infinite}@keyframes spin{to{transform:translateY(-40px)}}}
+</style>
+</head>
+<body>
+
+<header class="hero band" id="inicio"><div class="wrap">
+  <nav>
+    <a class="logo" href="#inicio">El Filo</a>
+    <a class="l" href="#servicios">Servicios</a>
+    <a class="l" href="#barberos">Barberos</a>
+    <a class="l" href="#visitanos">Visítanos</a>
+    <a class="btn r cta" href="#reserva">Reservar turno</a>
+  </nav>
+  <div class="hgrid">
+    <div>
+      <h1>Corte clásico, navaja caliente y cero afán</h1>
+      <p>Barbería de barrio desde 2014 en Chapinero. Reserva tu turno en un minuto y llega sin esperar.</p>
+      <div class="hours">
+        <span><strong>Lun a vie</strong> 9:00 a 20:00</span>
+        <span><strong>Sábado</strong> 8:00 a 18:00</span>
+        <span><strong>Domingo</strong> cerrado</span>
+      </div>
+    </div>
+    <svg class="scene" viewBox="0 0 560 400" role="img" aria-label="Silla de barbero junto a un poste de barbería girando">
+      <defs>
+        <clipPath id="pole"><rect x="452" y="60" width="44" height="230" rx="22"/></clipPath>
+        <pattern id="st" width="44" height="40" patternUnits="userSpaceOnUse" patternTransform="skewY(-30)">
+          <rect width="44" height="40" fill="#f4efe6"/><rect y="0" width="44" height="13" fill="#c8202f"/><rect y="20" width="44" height="7" fill="#23306b"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="360" width="560" height="40" fill="#0a2c21"/>
+      <path d="M0 360h560" stroke="#c9a24a" stroke-width="3"/>
+      <rect x="40" y="40" width="300" height="200" rx="100" fill="#0a2c21"/>
+      <rect x="54" y="54" width="272" height="172" rx="86" fill="#1b5a44"/>
+      <path d="M90 190q100-110 200 0" fill="none" stroke="#2c7a5e" stroke-width="10" stroke-linecap="round"/>
+      <rect x="440" y="44" width="68" height="20" rx="8" fill="#c9a24a"/>
+      <rect x="440" y="286" width="68" height="20" rx="8" fill="#c9a24a"/>
+      <g clip-path="url(#pole)"><rect class="stripes" x="452" y="20" width="44" height="320" fill="url(#st)"/></g>
+      <rect x="452" y="60" width="12" height="230" fill="#fff" opacity=".25" rx="6"/>
+      <rect x="470" y="306" width="8" height="54" fill="#c9a24a"/>
+      <g>
+        <rect x="186" y="336" width="20" height="26" fill="#8f8f8f"/>
+        <ellipse cx="196" cy="364" rx="70" ry="10" fill="#6b6b6b"/>
+        <rect x="120" y="270" width="170" height="26" rx="10" fill="#c9a24a"/>
+        <path d="M120 230q0-16 16-16h110q14 0 18 14l20 62H120z" fill="#c8202f"/>
+        <path d="M150 120q0-20 20-20h70q20 0 20 20v104H150z" fill="#c8202f"/>
+        <path d="M162 130h86v86h-86z" fill="#a8172a"/>
+        <rect x="180" y="72" width="50" height="34" rx="12" fill="#c8202f"/>
+        <rect x="100" y="210" width="16" height="70" rx="6" fill="#c9a24a"/>
+        <rect x="286" y="210" width="16" height="70" rx="6" fill="#c9a24a"/>
+        <rect x="92" y="204" width="44" height="14" rx="7" fill="#14211b"/>
+        <rect x="266" y="204" width="44" height="14" rx="7" fill="#14211b"/>
+        <path d="M230 296l40 40h40" fill="none" stroke="#c9a24a" stroke-width="8" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+</div></header>
+
+<main>
+<section class="band" id="servicios"><div class="wrap two">
+  <div>
+    <h2>Servicios y precios</h2>
+    <ul class="menu" id="menu"></ul>
+  </div>
+  <form class="book" id="reserva" novalidate>
+    <h2>Reserva tu turno</h2>
+    <p class="sub">Elige servicio, barbero y hora. Te confirmamos por WhatsApp.</p>
+    <label for="srv">Servicio</label>
+    <select id="srv"></select>
+    <label for="bar">Barbero</label>
+    <select id="bar"><option>Cualquiera disponible</option><option>Andrés</option><option>Camilo</option><option>Mateo</option></select>
+    <label for="day">Día</label>
+    <select id="day"></select>
+    <label id="slotsLbl">Hora</label>
+    <div class="slots" id="slots" role="group" aria-labelledby="slotsLbl"></div>
+    <label for="name">Tu nombre</label>
+    <input id="name" autocomplete="name" placeholder="Ej. Juan Pérez">
+    <label for="tel">Tu WhatsApp</label>
+    <input id="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 310 555 0188">
+    <div class="sum" id="sum" aria-live="polite"></div>
+    <p class="err" id="err" hidden></p>
+    <button class="btn r" type="submit" style="margin-top:16px;width:100%">Reservar turno</button>
+    <div class="done" id="done" hidden></div>
+  </form>
+</div></section>
+
+<section class="team band" id="barberos"><div class="wrap">
+  <h2>Los barberos</h2>
+  <div class="barbers" id="barbers"></div>
+</div></section>
+
+<section class="visit band" id="visitanos"><div class="wrap">
+  <div><h3>Dirección</h3><p>Calle 57 # 9-30, Chapinero, Bogotá</p><p>A dos cuadras de la estación de la 57</p></div>
+  <div><h3>Contacto</h3><p>WhatsApp: 300 555 0145</p><p>Instagram: @barberiaelfilo</p></div>
+  <div><h3>Pagos</h3><p>Efectivo, Nequi, Daviplata y tarjetas</p></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Barbería El Filo</span>
+  <span>Sitio de demostración: la barbería, los barberos y los precios son ficticios.</span>
+</div></footer>
+
+<script>
+{
+  const services=[
+    {n:'Corte clásico',d:'Tijera y máquina, lavado y peinado',p:30000,m:40},
+    {n:'Corte + barba',d:'Corte completo y perfilado de barba con navaja',p:45000,m:60},
+    {n:'Barba con toalla caliente',d:'Afeitado tradicional, toalla caliente y bálsamo',p:25000,m:30},
+    {n:'Fade o degradado',d:'Degradado a cero con diseño opcional',p:35000,m:45},
+    {n:'Corte infantil',d:'Menores de 12 años',p:22000,m:30},
+    {n:'Paquete novio',d:'Corte, barba, limpieza facial y mascarilla',p:90000,m:90}
+  ];
+  const fmt=v=>'$'+v.toLocaleString('es-CO');
+  document.getElementById('menu').innerHTML=services.map(s=>`<li><b>${s.n}</b><span class="p">${fmt(s.p)}</span><small>${s.d} · ${s.m} min</small></li>`).join('');
+  const srv=document.getElementById('srv');
+  srv.innerHTML=services.map((s,i)=>`<option value="${i}">${s.n} (${fmt(s.p)})</option>`).join('');
+  const day=document.getElementById('day');
+  const dn=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  const mn=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const days=[];const d0=new Date();
+  for(let i=0;days.length<6;i++){const d=new Date(d0);d.setDate(d0.getDate()+i);if(d.getDay()!==0)days.push(d)}
+  day.innerHTML=days.map((d,i)=>`<option value="${i}">${i===0?'Hoy, ':''}${dn[d.getDay()]} ${d.getDate()} de ${mn[d.getMonth()]}</option>`).join('');
+  const slotsEl=document.getElementById('slots');let pick=null;
+  const hours=d=>{const end=d.getDay()===6?17:19;const out=[];for(let h=d.getDay()===6?8:9;h<=end;h++){out.push(h+':00');if(h<end)out.push(h+':30')}return out};
+  const fmtH=h=>{const [a,b]=h.split(':').map(Number);const ap=a<12?'a. m.':'p. m.';return `${a>12?a-12:a}:${String(b).padStart(2,'0')} ${ap}`};
+  const busy=(i,h)=>((i*7+h.length*3+parseInt(h))%4)===0;
+  const renderSlots=()=>{
+    const i=+day.value;const d=days[i];pick=null;
+    slotsEl.innerHTML=hours(d).map(h=>`<button type="button" class="slot" aria-pressed="false" data-h="${h}" ${busy(i,h)?'disabled aria-label="'+fmtH(h)+', ocupado"':''}>${fmtH(h)}</button>`).join('');
+    sum();
+  };
+  const sumEl=document.getElementById('sum');
+  const sum=()=>{const s=services[+srv.value];sumEl.innerHTML=`<strong>${s.n}</strong> con ${document.getElementById('bar').value.toLowerCase()} · ${day.options[day.selectedIndex].text}${pick?' a las <strong>'+fmtH(pick)+'</strong>':''} · ${fmt(s.p)}, ${s.m} min`};
+  slotsEl.addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;pick=b.dataset.h;slotsEl.querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed',x===b));sum()});
+  day.addEventListener('change',renderSlots);srv.addEventListener('change',sum);document.getElementById('bar').addEventListener('change',sum);
+  renderSlots();
+  const form=document.getElementById('reserva'),err=document.getElementById('err'),done=document.getElementById('done');
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const name=document.getElementById('name').value.trim(),tel=document.getElementById('tel').value.replace(/\D/g,'');
+    const miss=[];if(!pick)miss.push('una hora');if(!name)miss.push('tu nombre');if(tel.length<10)miss.push('un WhatsApp de 10 dígitos');
+    if(miss.length){err.textContent='Falta '+miss.join(', ')+'.';err.hidden=false;done.hidden=true;return}
+    err.hidden=true;
+    const s=services[+srv.value];
+    done.innerHTML=`Listo, ${name.split(' ')[0]}. Apartamos <strong>${s.n}</strong> para el ${day.options[day.selectedIndex].text.replace('Hoy, ','')} a las <strong>${fmtH(pick)}</strong>. En un negocio real, aquí llegaría la confirmación al WhatsApp ${tel.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3')}.`;
+    done.hidden=false;
+    const b=slotsEl.querySelector('.slot[aria-pressed=true]');if(b){b.disabled=true;b.setAttribute('aria-pressed','false')}pick=null;sum();
+  });
+  const team=[['Andrés','Fades y diseños','#c8202f'],['Camilo','Barba y navaja tradicional','#c9a24a'],['Mateo','Cortes clásicos y tijera','#f4efe6']];
+  document.getElementById('barbers').innerHTML=team.map(t=>`<div class="barber"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#0a2c21"/><circle cx="36" cy="30" r="14" fill="#d9a878"/><path d="M22 28q2-16 14-16t14 16q-6-6-14-6t-14 6z" fill="#14211b"/><path d="M26 38q10 14 20 0v6q-10 10-20 0z" fill="#14211b"/><path d="M12 68q6-18 24-18t24 18z" fill="${t[2]}"/></svg><div><b>${t[0]}</b><span>${t[1]}</span></div></div>`).join('');
+}
+</script>
+
+</body>
+</html>

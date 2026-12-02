@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Portafolio de diseño web</title>
+<meta name="description" content="Sitios web modernos para negocios: tiendas en línea, marcas de ropa y barberías. Rápidos, adaptados a celular y con WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#101418;--soft:#56606b;--line:#e2e6ea;--mint:#b8f5d0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.top{background:var(--mint)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;align-items:end}
+h1{font-size:clamp(40px,6vw,76px)}
+.top p{font-size:19px;margin:0;max-width:30em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:28px}
+.demo{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;background:#fff}
+.demo:hover{border-color:var(--ink)}
+.demo:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sw{height:150px;display:flex;align-items:flex-end;padding:18px;font-family:"Space Grotesk",sans-serif;font-size:30px;font-weight:700}
+.demo .b{padding:18px;display:grid;gap:8px}
+.demo h3{font-size:22px}
+.demo p{margin:0;color:var(--soft);font-size:16px}
+.demo ul{margin:4px 0 0;padding-left:18px;color:var(--soft);font-size:15px}
+.go{font-weight:600;margin-top:6px}
+h2{font-size:clamp(30px,3.4vw,44px)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin-top:20px}
+.svc div{border-top:3px solid var(--ink);padding-top:12px}
+.svc b{display:block;font-size:18px}
+.svc span{color:var(--soft);font-size:16px}
+footer{border-top:1.5px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:760px){.top .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top band"><div class="wrap">
+  <h1>Sitios web que traen clientes a tu negocio</h1>
+  <p>Diseño páginas modernas, rápidas y adaptadas a celular para tiendas, marcas y negocios locales, con WhatsApp, mapa y pedidos en línea.</p>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap">
+  <h2>Demos en vivo</h2>
+  <div class="grid">
+    <a class="demo" href="pixelbit/">
+      <div class="sw" style="background:#2340ff;color:#fff">pixel<span style="background:#ffd60a;color:#0d1330;padding:0 6px;border-radius:4px;margin-left:2px">bit</span></div>
+      <div class="b"><h3>Tienda de tecnología</h3><p>Tienda en línea completa.</p>
+        <ul><li>Catálogo con búsqueda, filtros e inventario</li><li>Carrito, envío por ciudad y checkout</li><li>Pago en línea y pedido por WhatsApp</li></ul>
+        <span class="go">Ver demo</span></div>
+    </a>
+    <a class="demo" href="nomada/">
+      <div class="sw" style="background:#fde3e3;color:#23306b">NÓMADA</div>
+      <div class="b"><h3>Marca de ropa</h3><p>Colección con identidad propia.</p>
+        <ul><li>Prendas con selector de tallas</li><li>Carrusel de combinaciones</li><li>Guía de tallas y tienda física</li></ul>
+        <span class="go">Ver demo</span></div>
+    </a>
+    <a class="demo" href="elfilo/">
+      <div class="sw" style="background:#0f3d2e;color:#f4efe6">El Filo</div>
+      <div class="b"><h3>Barbería</h3><p>Negocio local con reservas.</p>
+        <ul><li>Lista de servicios y precios</li><li>Reserva por servicio, barbero, día y hora</li><li>Horarios, ubicación y equipo</li></ul>
+        <span class="go">Ver demo</span></div>
+    </a>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Qué incluye cada sitio</h2>
+  <div class="svc">
+    <div><b>Adaptado a celular</b><span>Se ve bien en teléfono, tableta y computador.</span></div>
+    <div><b>Rápido</b><span>Código limpio, sin plantillas pesadas ni pagos mensuales de plataforma.</span></div>
+    <div><b>Listo para vender</b><span>Botón de WhatsApp, formulario, mapa y SEO básico para aparecer en Google.</span></div>
+    <div><b>Publicado</b><span>Te lo dejo en línea en tu dominio o en una dirección gratuita.</span></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band" style="padding-block:20px"><div class="wrap">Las demos usan negocios, productos y precios ficticios.</div></footer>
+</body>
+</html>
